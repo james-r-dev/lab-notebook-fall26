@@ -4,13 +4,284 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bootstrap Exercise 01 - Cards</title>
+
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </head>
+
   <body class="bg-light">
-    <h1 class="text-center m-4">Simple Game Showcase</h1>
+    <!--Nav-->
+    <nav
+      class="navbar navbar-expand-lg bg-dark"
+      data-bs-theme="dark"
+      aria-label="Game navigation"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="#">Simple Game Showcase</a>
+
+        <!--Hamburger button on smaller screens-->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#gameNavigation"
+          aria-controls="gameNavigation"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gameNavigation">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#dino">Dino Game</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#goose">Untitled Goose Game</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#flappy">Flappy Bird</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <h1 class="text-center mb-5">Simple Game Showcase</h1>
+
+      <div class="row g-4">
+        <!-- Dino card -->
+        <div class="col-12 col-md-4">
+          <article id="dino" class="card h-100 shadow-sm">
+            <div class="ratio ratio-1x1 w-50 mx-auto my-3">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Chromium_T-Rex-error-offline.svg/250px-Chromium_T-Rex-error-offline.svg.png"
+                class="object-fit-contain"
+                alt="Pixel-art dinosaur from the Chrome Dino Game"
+              />
+            </div>
+
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4">Chrome Dino Game</h2>
+
+              <p class="card-text">
+                The Chrome Dino Game was released in 2014 by Google. It appears
+                when users lose internet connection in Chrome.
+              </p>
+
+              <p class="card-text">
+                Players control a dinosaur that jumps over obstacles and avoids
+                enemies. It’s simple, fun, and addictive.
+              </p>
+
+              <div class="text-center mt-4">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-bs-toggle="modal"
+                  data-bs-target="#dinoModal"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Goose card -->
+        <div class="col-12 col-md-4">
+          <article id="goose" class="card h-100 shadow-sm">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/b/b2/Untitled_Goose_Game_Cover_art.jpg"
+              class="card-img-top w-50 mx-auto my-3"
+              alt="Untitled Goose Game cover art"
+            />
+
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4">Untitled Goose Game</h2>
+
+              <p class="card-text">
+                Untitled Goose Game was released in 2019 by House House. Players
+                control a mischievous goose in a quiet village.
+              </p>
+
+              <p class="card-text">
+                Sneak around, steal objects, and solve puzzles while annoying
+                villagers. Its playful humor makes causing trouble fun.
+              </p>
+
+              <div class="text-center mt-4">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-bs-toggle="modal"
+                  data-bs-target="#gooseModal"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Flappy Bird card -->
+        <div class="col-12 col-md-4">
+          <article id="flappy" class="card h-100 shadow-sm">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/0/0a/Flappy_Bird_icon.png"
+              class="card-img-top w-50 mx-auto my-3"
+              alt="Flappy Bird icon showing a yellow bird on a green background"
+            />
+
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4">Flappy Bird</h2>
+
+              <p class="card-text">
+                Flappy Bird was released in 2013 by Dong Nguyen. Players tap the
+                screen to keep a bird flying between pipes.
+              </p>
+
+              <p class="card-text">
+                Avoid hitting the pipes and try to beat your highest score.
+                Its simple controls hide a surprisingly difficult challenge.
+              </p>
+
+              <div class="text-center mt-4">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-bs-toggle="modal"
+                  data-bs-target="#flappyModal"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+      <p class="mb-0">© 2026 Simple Game Showcase</p>
+    </footer>
+
+    <!--Dino moda-->
+    <div
+      class="modal fade"
+      id="dinoModal"
+      tabindex="-1"
+      aria-labelledby="dinoModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="dinoModalTitle">
+              Chrome Dino Game
+            </h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              The Chrome Dino Game was released in 2014 by Google. It appears
+              when users lose internet connection in Chrome.
+            </p>
+            <p>
+              Players control a dinosaur that jumps over obstacles and avoids
+              enemies. It’s simple, fun, and addictive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Goose-->
+    <div
+      class="modal fade"
+      id="gooseModal"
+      tabindex="-1"
+      aria-labelledby="gooseModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="gooseModalTitle">
+              Untitled Goose Game
+            </h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              Untitled Goose Game is a puzzle-stealth game developed by House
+              House and released in 2019.
+            </p>
+            <p>
+              Players complete a to-do list by distracting villagers, stealing
+              objects, and creating chaos as a mischievous goose.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Flappy Bird-->
+    <div
+      class="modal fade"
+      id="flappyModal"
+      tabindex="-1"
+      aria-labelledby="flappyModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="flappyModalTitle">
+              Flappy Bird
+            </h2>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              Flappy Bird is a mobile game created by Dong Nguyen and released
+              in 2013.
+            </p>
+            <p>
+              Each tap makes the bird flap upward. Players must guide it through
+              gaps between pipes without colliding with anything.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
