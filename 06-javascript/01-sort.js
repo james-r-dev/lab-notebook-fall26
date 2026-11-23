@@ -21,11 +21,26 @@ const pokemons = [
   { id: 20, name: 'Raticate', types: ['Normal'] },
 ];
 
-const sortPokemons = function logSortedPokemons(sortType) {
-  const sortedPokemons = [];
-  // Add your code here
+const sortPokemons = function logSortedPokemons(sortType) 
+{
+  const sortedPokemons = [...pokemons];
 
-  return sortedPokemons;
+  switch (sortType) {
+    case 'numerically, in ascending order':
+      return sortedPokemons.sort((a, b) => a.id - b.id);
+
+    case 'numerically, in descending order':
+      return sortedPokemons.sort((a, b) => b.id - a.id);
+
+    case 'alphabetically, in ascending order':
+      return sortedPokemons.sort((a, b) => a.name.localeCompare(b.name));
+
+    case 'alphabetically, in descending order':
+      return sortedPokemons.sort((a, b) => b.name.localeCompare(a.name));
+
+    default:
+      throw new Error(`Unknown sort type: ${sortType}`);
+  }
 };
 
 console.log(sortPokemons('numerically, in ascending order'));
