@@ -25,7 +25,8 @@ const createLoadingContainer = function () {
   loader.alt = 'loader gif while the data loads';
   loader.width = 60;
   loader.height = 60;
-  loadingContainer.append(loader);
+  loadingContainer.replaceChildren(loader);
+  loadingContainer.classList.remove('display-none');
 };
 
 const fetchCatFacts = async function () {
@@ -48,7 +49,7 @@ const fetchCatFacts = async function () {
     console.error('Error fetching cat facts:', error);
   } finally {
     const loading = document.querySelector('.loading-container');
-    loading.setAttribute('class', 'display-none');
+    loading.classList.add('display-none');
   }
 };
 

@@ -12,13 +12,14 @@ const server = http.createServer((req, res) => {
     file.serveFile('/welcome.html', 200, {}, req, res);
   }
   // form route
-  else if (req.method === 'GET' && req.url === '') {
-    // fill out this route
+  else if (req.method === 'GET' && req.url === '/form') {
+    file.serveFile('/form.html', 200, {}, req, res);
   }
   // form submission
-  else if (req.method === 'POST' && req.url === '') {
+  else if (req.method === 'POST' && req.url === '/submit') {
     let body = '';
 
+  
     req.on('data', (chunk) => {
       body += chunk;
     });
@@ -34,6 +35,11 @@ const server = http.createServer((req, res) => {
       res.end();
     });
   }
+  
+  else {
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('Page not found');
+}
 });
 
 server.listen(port, () => {
